@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ Thống Tra Cứu Phí & Minh Họa Quyền Lợi Cathay Life</title>
+    <style>
+        /* CSS CƠ BẢN - GRADIENT XANH CATHAY & GLASSMORPHISM */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0; 
+            padding: 15px; 
+            color: #2c3e50; 
+            line-height: 1.6; 
+            background: linear-gradient(135deg, #dcf0d5 0%, #9bcba0 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        .container { 
+            max-width: 1100px; 
+            margin: auto; 
+            padding: 30px; 
+            border-radius: 20px; 
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 8px 32px 0 rgba(0, 155, 76, 0.1);
+        }
+
+        h1, h2, h3 { 
+            color: #004d40; 
+            text-align: center; 
+            text-shadow: 1px 1px 3px rgba(255,255,255,0.9);
+            margin-bottom: 20px;
+        }
+
+        /* SECTION TITLE CỐ ĐỊNH KHI CUỘN */
+        .section-title { 
+            background: rgba(255, 255, 255, 0.95);
+            padding: 12px 20px; 
+            border-left: 6px solid #009b4c; 
+            border-radius: 10px; 
+            margin-top: 30px; 
+            font-size: 18px; 
+            font-weight: bold; 
+            color: #004d40;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            position: sticky; 
+            top: 0px; 
+            z-index: 100;
+        }
+        
+        /* FORM LAYOUT */
+        .form-group { display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 20px; margin-top: 20px; }
+        .form-item { flex: 1 1 calc(33.333% - 20px); display: flex; flex-direction: column; }
+        .form-item.full-width { flex: 1 1 100%; }
+        label { font-weight: bold; margin-bottom: 8px; font-size: 14px; color: #1b4332; text-shadow: 0 1px 1px rgba(255,255,255,0.6); }
+        .note { font-size: 12px; color: #555; font-weight: normal; margin-top: 4px; }
+        .error-text { color: #d32f2f; font-size: 13px; font-weight: bold; margin-top: 5px; display: none; background: #ffebee; padding: 10px; border-radius: 8px; text-align: center;}
+        
+        input[type="text"], input[type="number"], select { 
+            padding: 12px; 
+            border-radius: 10px; 
+            font-size: 15px; 
+            outline: none; 
+            transition: all 0.3s ease; 
+            width: 100%; 
+            box-sizing: border-box;
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            color: #333;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.03);
+        }
+        input:focus, select:focus { 
+            border-color: #009b4c; 
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 0 10px rgba(0, 155, 76, 0.3);
+        }
+        
+        /* RIDERS LAYOUT */
+        .riders-container { 
+            display: grid; grid-template-columns: 1fr 1fr; gap: 20px; 
+            background: rgba(255, 255, 255, 0.25); 
+            padding: 25px; 
+            border-radius: 16px; 
+            border: 1px solid rgba(255, 255, 255, 0.5); 
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.02);
+        }
+        .rider-item { 
+            background: rgba(255, 255, 255, 0.6); 
+            padding: 20px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04); 
+            border: 1px solid rgba(255, 255, 255, 0.7); 
+            transition: transform 0.2s ease;
+        }
+        .rider-item:hover { transform: translateY(-2px); }
+        .rider-header { font-weight: bold; margin-bottom: 12px; color: #004d40; display: flex; align-items: center; gap: 8px;}
+        input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; accent-color: #009b4c;}
+        
+        /* PREMIUM & RESULTS */
+        .premium-breakdown { 
+            background: rgba(255, 255, 255, 0.6); 
+            border: 1px solid rgba(255, 255, 255, 0.8); 
+            padding: 20px; border-radius: 16px; margin-top: 20px; font-size: 15px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+        .premium-row { display: flex; justify-content: space-between; border-bottom: 1px dashed rgba(0,0,0,0.15); padding: 10px 0; }
+        .premium-row:last-child { border-bottom: none; }
+        .premium-total { font-weight: bold; color: #d32f2f; font-size: 18px; border-top: 2px solid rgba(0,0,0,0.15); padding-top: 15px; margin-top: 5px; }
+        .tag-increase { font-size: 12px; background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%); color: #d32f2f; padding: 3px 8px; border-radius: 6px; margin-left: 5px; font-weight: bold; display: inline-block; margin-top: 4px; box-shadow: 0 2px 5px rgba(255,154,158,0.4);}
+        
+        .result-box { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-top: 20px; }
+        .fee-card { 
+            background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.5) 100%); 
+            border: 1px solid rgba(255, 255, 255, 0.9); 
+            padding: 20px; border-radius: 16px; text-align: center; 
+            box-shadow: 0 8px 20px rgba(0, 155, 76, 0.08);
+            transition: transform 0.2s ease;
+        }
+        .fee-card:hover { transform: translateY(-3px); }
+        .fee-card div { font-size: 14px; color: #4a5568; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px;}
+        .fee-card span { font-size: 22px; color: #d32f2f; font-weight: bold; display: block; margin-top: 8px; text-shadow: 0 1px 2px rgba(255,255,255,0.8);}
+        
+        /* BENEFITS TABLE */
+        .benefits-list { background: rgba(255, 255, 255, 0.5); border: 1px solid rgba(255, 255, 255, 0.7); border-radius: 16px; overflow: hidden; margin-top: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.03);}
+        .benefit-row { display: flex; flex-direction: row; border-bottom: 1px solid rgba(0,0,0,0.08); }
+        .benefit-row:last-child { border-bottom: none; }
+        .b-name { flex: 0 0 35%; background: rgba(255, 255, 255, 0.6); padding: 20px; font-weight: bold; color: #004d40; border-right: 1px solid rgba(255, 255, 255, 0.5);}
+        .b-desc { flex: 1; padding: 20px; background: rgba(255, 255, 255, 0.25);}
+        .b-desc ul { margin: 0; padding-left: 20px; }
+        .b-desc li { margin-bottom: 10px; }
+        .highlight { font-weight: bold; color: #1b4332;}
+        .sub-highlight { color: #d32f2f; font-weight: bold; }
+        .money { font-weight: bold; background: linear-gradient(90deg, #006837, #009b4c); -webkit-background-clip: text; -webkit-text-fill-color: transparent;} 
+        .nested-list { list-style-type: circle; margin-top: 5px; margin-bottom: 12px;}
+        .nested-list li { margin-bottom: 6px; color: #2c3e50; }
+        
+        /* RATE TABLES CỐ ĐỊNH BẰNG MÀU ĐẶC (SOLID BACKGROUND) */
+        .full-rate-section { 
+            margin-bottom: 30px; 
+            margin-top: 15px; 
+            background: rgba(255, 255, 255, 0.5); 
+            border-radius: 16px; 
+            border: 1px solid rgba(255, 255, 255, 0.7); 
+            box-shadow: 0 8px 25px rgba(0, 155, 76, 0.05); 
+        }
+        
+        .full-rate-title { 
+            position: -webkit-sticky;
+            position: sticky;
+            top: 0px; 
+            z-index: 101; 
+            background: #e8f5e9; 
+            color: #004d40; 
+            font-weight: bold; 
+            padding: 18px 20px; 
+            font-size: 15px; 
+            text-transform: uppercase; 
+            margin: 0; 
+            border-bottom: 2px solid #009b4c; 
+            border-top-left-radius: 16px;
+            border-top-right-radius: 16px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .full-rate-title span { color: #e53e3e; font-size: 13px; font-weight: bold; text-transform: none; margin-left: 10px; display: inline-block; background: #ffffff; padding: 2px 8px; border-radius: 6px;}
+        
+        .full-rate-table-wrapper { 
+            max-height: 65vh; 
+            overflow: auto; 
+            padding: 0; 
+            border-bottom-left-radius: 16px;
+            border-bottom-right-radius: 16px;
+        }
+        
+        .full-rate-table-wrapper table { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 0; font-size: 14px; }
+        
+        /* THIẾT LẬP CHIỀU CAO TH CHUẨN XÁC ĐỂ FIX LỖI TRƯỢT GẦM */
+        .full-rate-table-wrapper th, .full-rate-table-wrapper td { 
+            border-bottom: 1px solid rgba(255,255,255,0.6); 
+            border-right: 1px solid rgba(255,255,255,0.6); 
+            padding: 12px 10px; 
+            text-align: center; 
+            white-space: nowrap; 
+        }
+        .full-rate-table-wrapper th { border-top: 1px solid rgba(255,255,255,0.6); }
+        .full-rate-table-wrapper td:first-child, .full-rate-table-wrapper th:first-child { border-left: 1px solid rgba(255,255,255,0.6); }
+        .full-rate-table-wrapper tbody tr:nth-child(even) td { background-color: rgba(255, 255, 255, 0.6); }
+        .full-rate-table-wrapper tbody tr:nth-child(odd) td { background-color: rgba(255, 255, 255, 0.3); }
+        .full-rate-table-wrapper tbody tr:hover td { background-color: #c8e6c9; }
+        
+        /* FIX CHUẨN STICKY HEADER (BAO GỒM BOX-SIZING) */
+        .full-rate-table-wrapper table th { 
+            position: -webkit-sticky;
+            position: sticky; 
+            top: 0; 
+            background: #007a3e; 
+            color: white; 
+            z-index: 10; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+            outline: 1px solid rgba(255,255,255,0.2);
+            box-sizing: border-box; /* BẮT BUỘC ĐỂ KHỐI HEADER KHÔNG BỊ PHÌNH KÍCH THƯỚC */
+        }
+        .full-rate-table-wrapper table td:first-child { 
+            position: -webkit-sticky;
+            position: sticky; 
+            left: 0; 
+            background-color: #e8f5e9; 
+            font-weight: bold; 
+            z-index: 5; 
+            outline: 1px solid rgba(255,255,255,0.6); 
+            color: #004d40;
+        }
+        .full-rate-table-wrapper table th:first-child { 
+            position: -webkit-sticky;
+            position: sticky; 
+            left: 0; 
+            z-index: 11; 
+            background: #005a2b; 
+            outline: 1px solid rgba(255,255,255,0.2);
+        }
+
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.3); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: rgba(0, 155, 76, 0.5); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(0, 155, 76, 0.8); }
+
+        .full-rate-table-wrapper .money {
+            background: none !important;
+            -webkit-text-fill-color: #000 !important;
+            color: #000 !important;
+        }
+
+        /* BUTTON EXPORT */
+        .btn-export {
+            background: linear-gradient(135deg, #009b4c 0%, #006837 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 155, 76, 0.3);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-export:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 155, 76, 0.4);
+        }
+
+        /* PRINT CSS */
+        @media print {
+            body { background: #fff !important; color: #000 !important; padding: 0 !important; }
+            .container { box-shadow: none !important; border: none !important; background: none !important; backdrop-filter: none !important; max-width: 100% !important; padding: 0 !important; }
+            .money { background: none !important; -webkit-text-fill-color: #000 !important; color: #000 !important; }
+            .section-title { position: static !important; background: #f0f0f0 !important; color: #000 !important; border-left-color: #000 !important; box-shadow: none !important; }
+            .fee-card { background: #fff !important; border: 1px solid #ccc !important; box-shadow: none !important; }
+            .fee-card span, .fee-card div { color: #000 !important; text-shadow: none !important; }
+            input, select { border: 1px solid #999 !important; background: transparent !important; color:#000 !important; }
+            .full-rate-table-wrapper { max-height: none !important; overflow: visible !important; padding: 0 !important; }
+            .full-rate-table-wrapper table { margin-top: 10px !important; }
+            .full-rate-table-wrapper table th { position: static !important; background: #ddd !important; color: #000 !important; outline: 1px solid #999 !important;}
+            .full-rate-table-wrapper table td:first-child { position: static !important; background: #eee !important; color: #000 !important; outline: 1px solid #999 !important;}
+            .full-rate-title { position: static !important; background: #eee !important; color: #000 !important; }
+            .no-print { display: none !important; }
+            * { -webkit-print-color-adjust: exact !important; color-adjust: exact !important; }
+        }
+
+        @media (max-width: 850px) {
+            .form-item { flex: 1 1 calc(50% - 20px); }
+            .result-box { grid-template-columns: repeat(2, 1fr); }
+            .b-name { flex: 0 0 40%; }
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            .container { padding: 15px; border-radius: 15px; }
+            h1 { font-size: 20px; margin-bottom: 10px;}
+            .section-title { font-size: 16px; padding: 10px 15px; }
+            .form-group { flex-direction: column; gap: 15px; }
+            .form-item { flex: 1 1 100%; width: 100%; }
+            .riders-container { grid-template-columns: 1fr; padding: 15px; }
+            .premium-row { flex-direction: column; text-align: left; gap: 5px; }
+            .premium-row span:last-child { text-align: right; }
+            .benefit-row { flex-direction: column; }
+            .b-name { border-right: none; border-bottom: 2px solid rgba(0, 155, 76, 0.5); padding: 15px; }
+            .b-desc { padding: 15px; }
+            .full-rate-table-wrapper table { font-size: 13px; }
+            .full-rate-title { font-size: 13px; padding: 15px;}
+            .full-rate-title span { display: block; margin-left: 0; margin-top: 8px; width: fit-content;}
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <div style="text-align: right; margin-bottom: 15px;" class="no-print">
+        <button class="btn-export" onclick="window.print()">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M5 1a2 2 0 0 0-2 2v1h10V3a2 2 0 0 0-2-2H5zm6 8H5a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1z"/><path d="M0 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-1v-2a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2H2a2 2 0 0 1-2-2V7zm2.5 1a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1z"/></svg>
+            Xuất PDF / In Báo Cáo
+        </button>
+    </div>
+
+    <h1>HỆ THỐNG TRA CỨU PHÍ & MINH HỌA CATHAY LIFE</h1>
+    
+    <div class="section-title">1. Thông tin Người được bảo hiểm & Sản phẩm chính</div>
+    <div class="form-group">
+        <div class="form-item">
+            <label>Tuổi NĐBH</label>
+            <input type="number" id="age" value="35" min="0" max="70" oninput="updateAll()">
+        </div>
+        <div class="form-item">
+            <label>Giới tính</label>
+            <select id="gender" onchange="updateAll()">
+                <option value="M">Nam</option>
+                <option value="F">Nữ</option>
+            </select>
+        </div>
+        <div class="form-item">
+            <label>Nhóm nghề nghiệp</label>
+            <select id="job_class" onchange="updateAll()">
+                <option value="1">Loại 1 (Ít rủi ro)</option>
+                <option value="2">Loại 2 (Rủi ro vừa)</option>
+                <option value="3">Loại 3 (Rủi ro cao)</option>
+                <option value="4">Loại 4 (Đặc biệt)</option>
+            </select>
+        </div>
+        <div class="form-item">
+            <label>Sản phẩm chính</label>
+            <select id="main_product" onchange="switchProduct()">
+                <option value="C24" selected>C24 - Thịnh Vượng An Tâm Bảo Toàn</option>
+                <option value="I13">I13 - Thịnh An Khang (Cơ bản)</option>
+                <option value="I14">I14 - Thịnh An Khang (Nâng cao)</option>
+            </select>
+        </div>
+        
+        <div class="form-item">
+            <label>Số tiền bảo hiểm chính (VNĐ)</label>
+            <input type="text" id="sa_main" value="1.000.000.000" oninput="formatInput(this); updateAll()">
+        </div>
+
+        <div class="form-item" id="premium_input_group">
+            <label>Phí đóng mong muốn (VNĐ) <br><span class="note" id="premium_note"></span></label>
+            <input type="text" id="desired_premium" value="30.000.000" oninput="formatInput(this); updateAll()">
+        </div>
+        <div id="premium_error" class="error-text" style="width: 100%;">Lỗi: Phí đóng nằm ngoài giới hạn cho phép!</div>
+
+        <div class="form-item" id="term_group" style="flex: 1 1 100%;">
+            <label>Thời hạn hợp đồng / Đóng phí</label>
+            <select id="terms" onchange="updateAll()">
+                <!-- Options populated by JS -->
+            </select>
+        </div>
+    </div>
+
+    <div class="section-title">2. Sản phẩm bổ trợ (Tùy chọn)</div>
+    <div class="riders-container">
+        <div class="rider-item">
+            <div class="rider-header">
+                <input type="checkbox" id="rider_cmr" onchange="updateAll()"> Thẻ Sức Khỏe Cathay (CMR)
+            </div>
+            <select id="cmr_type" style="width:100%; margin-bottom: 8px;" onchange="handleCMRTypeChange(); updateAll()">
+                <option value="R09">R09 - Chỉ Nội trú</option>
+                <option value="R10">R10 - Nội trú + Ngoại trú</option>
+                <option value="R11">R11 - Nội trú + Ngoại trú + Nha khoa</option>
+            </select>
+            <select id="cmr_plan" style="width:100%" onchange="updateAll()">
+                <option value="Bạc">Chương trình Bạc (Không áp dụng R11)</option>
+                <option value="Vàng">Chương trình Vàng</option>
+                <option value="Bạch Kim">Chương trình Bạch Kim</option>
+                <option value="Kim Cương">Chương trình Kim Cương</option>
+            </select>
+        </div>
+        <div class="rider-item">
+            <div class="rider-header">
+                <input type="checkbox" id="rider_r13" onchange="updateAll()"> R13 - Sức khỏe Bệnh hiểm nghèo
+            </div>
+            <input type="text" id="r13_sa" value="" placeholder="Nhập số tiền..." style="width:100%" oninput="formatInput(this); updateAll()">
+        </div>
+        <div class="rider-item">
+            <div class="rider-header">
+                <input type="checkbox" id="rider_r04" onchange="updateAll()"> R04 - Hỗ trợ viện phí (Mức/ngày)
+            </div>
+            <input type="text" id="r04_sa" value="" placeholder="Nhập số tiền..." style="width:100%" oninput="formatInput(this); updateAll()">
+        </div>
+        <div class="rider-item">
+            <div class="rider-header">
+                <input type="checkbox" id="rider_r07" onchange="updateAll()"> R07 - Tai nạn cá nhân nâng cao
+            </div>
+            <input type="text" id="r07_sa" value="" placeholder="Nhập số tiền..." style="width:100%" oninput="formatInput(this); updateAll()">
+        </div>
+    </div>
+
+    <div class="section-title">3. Tóm tắt Phí đóng dự kiến</div>
+    <div class="premium-breakdown" id="premium_breakdown">
+        <!-- Rendered by JS -->
+    </div>
+    
+    <div class="result-box">
+        <div class="fee-card"><div>PHÍ ĐÓNG NĂM</div><span id="fee_year">0</span></div>
+        <div class="fee-card"><div>PHÍ NỬA NĂM</div><span id="fee_half">0</span></div>
+        <div class="fee-card"><div>PHÍ QUÝ</div><span id="fee_quarter">0</span></div>
+        <div class="fee-card"><div>PHÍ THÁNG</div><span id="fee_month">0</span></div>
+    </div>
+
+    <div class="section-title">4. Bảng tóm tắt Quyền lợi Bảo vệ chi tiết</div>
+    <div class="benefits-list" id="benefits_content">
+        <!-- Rendered by JS -->
+    </div>
+
+    <div class="section-title">5. Toàn Bộ Bảng Biểu Phí Thực Tế (Sản Phẩm Chính & Bổ Trợ Đã Chọn)</div>
+    <div id="full_rate_tables">
+        <!-- Rendered by JS -->
+    </div>
+
+</div>
+
+<script>
+    // ==========================================
+    // DATABASE BIỂU PHÍ C24 (Đầy đủ đến 60 tuổi)
+    // ==========================================
+    const c24_rates = {
+        "20": { 
+            "M": {0:75,1:75,2:75,3:75,4:75,5:75,6:77,7:77,8:77,9:77,10:77,11:77,12:77,13:77,14:77,15:77,16:77,17:77,18:77,19:78,20:78,21:78,22:79,23:79,24:79,25:79,26:80,27:80,28:80,29:81,30:81,31:82,32:83,33:84,34:85,35:86,36:88,37:90,38:92,39:94,40:97,41:100,42:103,43:106,44:109,45:112,46:116,47:121,48:126,49:133,50:140,51:147,52:154,53:161,54:169,55:179,56:189,57:200,58:212,59:226,60:243},
+            "F": {0:77,1:77,2:77,3:77,4:77,5:77,6:79,7:79,8:79,9:79,10:79,11:79,12:79,13:79,14:79,15:79,16:79,17:79,18:79,19:80,20:80,21:80,22:80,23:80,24:81,25:81,26:82,27:83,28:83,29:84,30:85,31:86,32:87,33:88,34:89,35:90,36:92,37:94,38:96,39:98,40:100,41:102,42:104,43:106,44:109,45:112,46:116,47:121,48:126,49:132,50:138,51:144,52:150,53:157,54:165,55:173,56:182,57:190,58:199,59:208,60:218}
+        },
+        "30": { 
+            "M": {0:42,1:42,2:42,3:42,4:42,5:42,6:43,7:43,8:43,9:43,10:43,11:43,12:43,13:43,14:43,15:43,16:43,17:43,18:43,19:44,20:44,21:45,22:45,23:46,24:46,25:46,26:48,27:48,28:49,29:49,30:50,31:52,32:53,33:54,34:55,35:56,36:58,37:60,38:62,39:64,40:66,41:69,42:72,43:75,44:78,45:81,46:84,47:89,48:93,49:98,50:103},
+            "F": {0:43,1:43,2:43,3:43,4:43,5:43,6:44,7:44,8:44,9:44,10:45,11:45,12:45,13:45,14:45,15:45,16:45,17:45,18:46,19:46,20:47,21:47,22:48,23:48,24:49,25:49,26:50,27:52,28:53,29:54,30:55,31:56,32:57,33:58,34:59,35:60,36:62,37:64,38:66,39:68,40:70,41:72,42:75,43:78,44:81,45:84,46:88,47:92,48:95,49:99,50:103}
+        },
+        "40": { 
+            "M": {0:27,1:27,2:27,3:27,4:27,5:27,6:27,7:27,8:27,9:27,10:28,11:28,12:29,13:29,14:29,15:29,16:30,17:30,18:32,19:32,20:32,21:33,22:34,23:35,24:36,25:37,26:38,27:39,28:40,29:41,30:42,31:43,32:44,33:45,34:46,35:47,36:49,37:51,38:54,39:56,40:58},
+            "F": {0:28,1:28,2:28,3:28,4:28,5:28,6:29,7:29,8:29,9:29,10:30,11:30,12:32,13:32,14:32,15:32,16:33,17:33,18:34,19:34,20:35,21:36,22:37,23:38,24:39,25:39,26:40,27:41,28:42,29:43,30:44,31:45,32:46,33:47,34:48,35:49,36:51,37:54,38:56,39:59,40:61}
+        }
+    };
+
+    function getC24Rate(term, gender, age) {
+        if(c24_rates[term] && c24_rates[term][gender] && c24_rates[term][gender][age] !== undefined) {
+            return c24_rates[term][gender][age];
+        }
+        return 0; // Trả về 0 nếu độ tuổi này vượt quá giới hạn
+    }
+
+    // ==========================================
+    // CÁC DATABASE BIỂU PHÍ KHÁC
+    // ==========================================
+
+    const cmr_noitru = [
+        {min: 0, max: 3, label: "0 - 3", bac: 3615000, vang: 6246000, bk: 10523000, kc: 17240000},
+        {min: 4, max: 5, label: "4 - 5", bac: 2169000, vang: 3747000, bk: 6314000, kc: 10344000},
+        {min: 6, max: 18, label: "6 - 18", bac: 1446000, vang: 2498000, bk: 4209000, kc: 6896000},
+        {min: 19, max: 25, label: "19 - 25", bac: 2002000, vang: 3459000, bk: 5828000, kc: 9548000},
+        {min: 26, max: 30, label: "26 - 30", bac: 2197000, vang: 3795000, bk: 6395000, kc: 10476000},
+        {min: 31, max: 35, label: "31 - 35", bac: 2364000, vang: 4084000, bk: 6881000, kc: 11272000},
+        {min: 36, max: 40, label: "36 - 40", bac: 2549000, vang: 4404000, bk: 7420000, kc: 12156000},
+        {min: 41, max: 45, label: "41 - 45", bac: 2725000, vang: 4708000, bk: 7933000, kc: 12996000},
+        {min: 46, max: 50, label: "46 - 50", bac: 3152000, vang: 5445000, bk: 9174000, kc: 15030000},
+        {min: 51, max: 55, label: "51 - 55", bac: 4461000, vang: 7707000, bk: 12986000, kc: 21273000},
+        {min: 56, max: 60, label: "56 - 60", bac: 6373000, vang: 11010000, bk: 18551000, kc: 30391000},
+        {min: 61, max: 65, label: "61 - 65", bac: 8285000, vang: 14313000, bk: 24116000, kc: 39508000},
+        {min: 66, max: 70, label: "66 - 70", bac: 10835000, vang: 18717000, bk: 31537000, kc: 51664000}
+    ];
+
+    const cmr_ngoaitru = [
+        {min: 0, max: 3, label: "0 - 3", bac: 2564000, vang: 3007000, bk: 4472000, kc: 6959000},
+        {min: 4, max: 5, label: "4 - 5", bac: 2137000, vang: 2506000, bk: 3726000, kc: 5799000},
+        {min: 6, max: 18, label: "6 - 18", bac: 1923000, vang: 2255000, bk: 3354000, kc: 5219000},
+        {min: 19, max: 25, label: "19 - 25", bac: 1442000, vang: 1692000, bk: 2515000, kc: 3914000},
+        {min: 26, max: 30, label: "26 - 30", bac: 1589000, vang: 1864000, bk: 2772000, kc: 4313000},
+        {min: 31, max: 35, label: "31 - 35", bac: 1683000, vang: 1973000, bk: 2935000, kc: 4567000},
+        {min: 36, max: 40, label: "36 - 40", bac: 2083000, vang: 2443000, bk: 3633000, kc: 5654000},
+        {min: 41, max: 45, label: "41 - 45", bac: 2190000, vang: 2569000, bk: 3820000, kc: 5944000},
+        {min: 46, max: 50, label: "46 - 50", bac: 2310000, vang: 2710000, bk: 4029000, kc: 6270000},
+        {min: 51, max: 55, label: "51 - 55", bac: 2417000, vang: 2835000, bk: 4216000, kc: 6560000},
+        {min: 56, max: 60, label: "56 - 60", bac: 2524000, vang: 2960000, bk: 4402000, kc: 6850000},
+        {min: 61, max: 65, label: "61 - 65", bac: 2658000, vang: 3117000, bk: 4635000, kc: 7213000},
+        {min: 66, max: 70, label: "66 - 70", bac: 3125000, vang: 3665000, bk: 5450000, kc: 8481000}
+    ];
+
+    const cmr_nhakhoa = [
+        {min: 0, max: 3, label: "0 - 3", bac: 0, vang: 931000, bk: 1330000, kc: 1995000},
+        {min: 4, max: 70, label: "4 - 70", bac: 0, vang: 1303000, bk: 1862000, kc: 2793000}
+    ];
+
+    function getCMRBaseRate(age, plan, table) {
+        let row = table.find(r => age >= r.min && age <= r.max);
+        if(!row) return 0;
+        if(plan === "Bạc") return row.bac;
+        if(plan === "Vàng") return row.vang;
+        if(plan === "Bạch Kim") return row.bk;
+        if(plan === "Kim Cương") return row.kc;
+        return 0;
+    }
+
+    const r04_rates = [
+        {min: 1, max: 4, label: "1~4", m: 450, f: 400},
+        {min: 5, max: 14, label: "5~14", m: 330, f: 310},
+        {min: 15, max: 39, label: "15~39", m: 370, f: 360},
+        {min: 40, max: 44, label: "40~44", m: 520, f: 450},
+        {min: 45, max: 49, label: "45~49", m: 640, f: 570},
+        {min: 50, max: 54, label: "50~54", m: 740, f: 660},
+        {min: 55, max: 59, label: "55~59", m: 800, f: 710},
+        {min: 60, max: 64, label: "60~64", m: 970, f: 870},
+        {min: 65, max: 80, label: "65", m: 1150, f: 1050}
+    ];
+
+    function getR04Rate(age, gender) {
+        let row = r04_rates.find(r => age >= r.min && age <= r.max);
+        if(!row) return 0;
+        return gender === "M" ? row.m : row.f;
+    }
+
+    const r13_m = {0:5.15, 1:3.66, 2:2.41, 3:2.10, 4:1.97, 5:1.80, 6:1.59, 7:1.59, 8:1.59, 9:1.59, 10:1.62, 11:1.72, 12:1.72, 13:1.76, 14:1.85, 15:1.98, 16:2.12, 17:2.18, 18:1.91, 19:1.89, 20:1.79, 21:1.73, 22:1.73, 23:1.73, 24:1.73, 25:1.73, 26:1.82, 27:1.91, 28:2.02, 29:2.12, 30:2.22, 31:2.33, 32:2.52, 33:2.72, 34:3.03, 35:3.32, 36:3.62, 37:3.93, 38:4.39, 39:4.92, 40:5.46, 41:6.11, 42:6.82, 43:7.52, 44:8.36, 45:9.25, 46:10.30, 47:11.40, 48:12.70, 49:14.18, 50:15.74, 51:17.39, 52:19.05, 53:20.75, 54:22.47, 55:24.30, 56:26.31, 57:28.56, 58:31.09, 59:33.92, 60:37.09, 61:40.50, 62:43.96, 63:47.70, 64:51.79, 65:56.43, 66:61.77, 67:67.70, 68:74.33, 69:81.81, 70:91.42, 71:102.16, 72:113.36, 73:126.22, 74:140.20};
+    const r13_f = {0:4.05, 1:2.96, 2:2.03, 3:1.82, 4:1.74, 5:1.71, 6:1.61, 7:1.61, 8:1.61, 9:1.82, 10:1.98, 11:2.22, 12:2.38, 13:2.50, 14:2.60, 15:2.60, 16:2.60, 17:2.50, 18:2.22, 19:2.16, 20:2.16, 21:2.16, 22:2.16, 23:2.20, 24:2.30, 25:2.46, 26:2.64, 27:2.83, 28:3.11, 29:3.33, 30:3.58, 31:3.87, 32:4.17, 33:4.50, 34:4.84, 35:5.23, 36:5.58, 37:5.96, 38:6.39, 39:6.81, 40:7.29, 41:7.77, 42:8.31, 43:8.86, 44:9.48, 45:10.17, 46:10.90, 47:11.72, 48:12.81, 49:14.08, 50:15.45, 51:16.79, 52:18.09, 53:19.29, 54:20.38, 55:21.44, 56:22.62, 57:23.90, 58:25.41, 59:27.16, 60:29.19, 61:31.36, 62:33.58, 63:35.98, 64:38.56, 65:41.65, 66:45.12, 67:48.98, 68:53.38, 69:58.42, 70:65.11, 71:72.64, 72:80.46, 73:89.84, 74:100.39};
+
+    function getR13Rate(age, gender) {
+        let map = gender === "M" ? r13_m : r13_f;
+        if (map[age] !== undefined) return map[age];
+        let maxAge = 74; 
+        if (age > maxAge) return map[maxAge]; 
+        return 0; 
+    }
+
+    const cmr_benefits_details = {
+        "Bạc": {
+            noi_tru_max: "<span class='money'>180 triệu</span>",
+            nt_phau_thuat: "<span class='money'>25 triệu</span>/lần",
+            nt_khong_phau_thuat: "<span class='money'>12 triệu</span>/lần",
+            phong: "<span class='money'>1 triệu</span>/ngày",
+            noi_soi: "<span class='money'>18 triệu</span>/lần",
+            truoc_nhap_vien: "<span class='money'>5 triệu</span>/năm",
+            sau_xuat_vien: "<span class='money'>5 triệu</span>/năm",
+            dieu_duong: "<span class='money'>80.000đ</span>/ngày",
+            cap_cuu: "<span class='money'>2 triệu</span>/năm",
+            ung_thu: "Theo chi phí thực tế",
+            ghep_tang: "<span class='money'>180 triệu</span>",
+            cap_cuu_tai_nan: "<span class='money'>1,2 triệu</span>/tai nạn",
+            rang_tai_nan: "<span class='money'>1,2 triệu</span>/tai nạn",
+            thai_san: "Không áp dụng",
+            ngoai_tru_max: "<span class='money'>8 triệu</span>/năm",
+            ngoai_tru_lan: "<span class='money'>800.000đ</span>/lần",
+            nha_khoa_max: "Không áp dụng"
+        },
+        "Vàng": {
+            noi_tru_max: "<span class='money'>300 triệu</span>",
+            nt_phau_thuat: "<span class='money'>50 triệu</span>/lần",
+            nt_khong_phau_thuat: "<span class='money'>25 triệu</span>/lần",
+            phong: "<span class='money'>1,6 triệu</span>/ngày",
+            noi_soi: "<span class='money'>30 triệu</span>/lần",
+            truoc_nhap_vien: "<span class='money'>7 triệu</span>/năm",
+            sau_xuat_vien: "<span class='money'>7 triệu</span>/năm",
+            dieu_duong: "<span class='money'>150.000đ</span>/ngày",
+            cap_cuu: "<span class='money'>4 triệu</span>/năm",
+            ung_thu: "Theo chi phí thực tế",
+            ghep_tang: "<span class='money'>300 triệu</span>",
+            cap_cuu_tai_nan: "<span class='money'>2,5 triệu</span>/tai nạn",
+            rang_tai_nan: "<span class='money'>2,5 triệu</span>/tai nạn",
+            thai_san: "<span class='money'>12 triệu</span>/lần mang thai",
+            ngoai_tru_max: "<span class='money'>12 triệu</span>/năm",
+            ngoai_tru_lan: "<span class='money'>1.200.000đ</span>/lần",
+            nha_khoa_max: "<span class='money'>7 triệu</span>/năm"
+        },
+        "Bạch Kim": {
+            noi_tru_max: "<span class='money'>600 triệu</span>",
+            nt_phau_thuat: "<span class='money'>100 triệu</span>/lần",
+            nt_khong_phau_thuat: "<span class='money'>50 triệu</span>/lần",
+            phong: "<span class='money'>2,4 triệu</span>/ngày",
+            noi_soi: "<span class='money'>60 triệu</span>/lần",
+            truoc_nhap_vien: "<span class='money'>10 triệu</span>/năm",
+            sau_xuat_vien: "<span class='money'>10 triệu</span>/năm",
+            dieu_duong: "<span class='money'>200.000đ</span>/ngày",
+            cap_cuu: "<span class='money'>6 triệu</span>/năm",
+            ung_thu: "Theo chi phí thực tế",
+            ghep_tang: "<span class='money'>600 triệu</span>",
+            cap_cuu_tai_nan: "<span class='money'>5 triệu</span>/tai nạn",
+            rang_tai_nan: "<span class='money'>5 triệu</span>/tai nạn",
+            thai_san: "<span class='money'>20 triệu</span>/lần mang thai",
+            ngoai_tru_max: "<span class='money'>20 triệu</span>/năm",
+            ngoai_tru_lan: "<span class='money'>2.000.000đ</span>/lần",
+            nha_khoa_max: "<span class='money'>10 triệu</span>/năm"
+        },
+        "Kim Cương": {
+            noi_tru_max: "<span class='money'>1,2 tỷ</span>",
+            nt_phau_thuat: "<span class='money'>240 triệu</span>/lần",
+            nt_khong_phau_thuat: "<span class='money'>120 triệu</span>/lần",
+            phong: "<span class='money'>4 triệu</span>/ngày",
+            noi_soi: "<span class='money'>120 triệu</span>/lần",
+            truoc_nhap_vien: "<span class='money'>20 triệu</span>/năm",
+            sau_xuat_vien: "<span class='money'>20 triệu</span>/năm",
+            dieu_duong: "<span class='money'>350.000đ</span>/ngày",
+            cap_cuu: "<span class='money'>10 triệu</span>/năm",
+            ung_thu: "Theo chi phí thực tế",
+            ghep_tang: "<span class='money'>1,2 tỷ</span>",
+            cap_cuu_tai_nan: "<span class='money'>7,5 triệu</span>/tai nạn",
+            rang_tai_nan: "<span class='money'>7,5 triệu</span>/tai nạn",
+            thai_san: "<span class='money'>40 triệu</span>/lần mang thai",
+            ngoai_tru_max: "<span class='money'>40 triệu</span>/năm",
+            ngoai_tru_lan: "<span class='money'>4.000.000đ</span>/lần",
+            nha_khoa_max: "<span class='money'>15 triệu</span>/năm"
+        }
+    };
+
+    function formatInput(inputElement) {
+        let val = inputElement.value.replace(/\./g, '').replace(/[^0-9]/g, '');
+        if(val === "") { inputElement.value = ""; return; }
+        inputElement.value = parseInt(val).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
+
+    function formatNum(number) {
+        if(number === 0) return "0";
+        return Math.round(number).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
+
+    function getRaw(id) {
+        let el = document.getElementById(id);
+        if(!el || el.value === "") return 0;
+        let val = el.value.replace(/\./g, '');
+        return parseInt(val) || 0;
+    }
+
+    function handleCMRTypeChange() {
+        let type = document.getElementById("cmr_type").value;
+        let planSelect = document.getElementById("cmr_plan");
+        let isBacSelected = planSelect.value === "Bạc";
+
+        if (type === "R11") {
+            planSelect.options.disabled = true; 
+            if (isBacSelected) planSelect.value = "Vàng";
+        } else {
+            planSelect.options.disabled = false; 
+        }
+    }
+
+    function getMultiplierLimits(age) {
+        if(age <= 14) return {min: 60, max: 300};
+        if(age <= 19) return {min: 60, max: 210};
+        if(age <= 24) return {min: 55, max: 200};
+        if(age <= 29) return {min: 50, max: 180};
+        if(age <= 34) return {min: 45, max: 180};
+        if(age <= 39) return {min: 40, max: 130};
+        if(age <= 44) return {min: 30, max: 85};
+        if(age <= 49) return {min: 20, max: 55};
+        if(age <= 54) return {min: 15, max: 35};
+        if(age <= 59) return {min: 10, max: 25};
+        return {min: 10, max: 15};
+    }
+
+    function switchProduct() {
+        let product = document.getElementById("main_product").value;
+        let termGroup = document.getElementById("terms");
+        let premiumGroup = document.getElementById("premium_input_group");
+
+        if (product === "C24") {
+            premiumGroup.style.display = "none";
+            termGroup.innerHTML = '<option value="40_20">Bảo vệ 40 năm - Đóng phí 20 năm (Tối đa 40 tuổi)</option>' +
+                                  '<option value="30_15">Bảo vệ 30 năm - Đóng phí 15 năm (Tối đa 50 tuổi)</option>' +
+                                  '<option value="20_10">Bảo vệ 20 năm - Đóng phí 10 năm (Tối đa 60 tuổi)</option>';
+        } else {
+            premiumGroup.style.display = "flex";
+            termGroup.innerHTML = '<option value="99_20">Bảo vệ tới 99 tuổi - Đóng phí dự kiến 20 năm (Linh hoạt)</option>';
+        }
+        updateAll();
+    }
+
+    function updateAll() {
+        let product = document.getElementById("main_product").value;
+        let age = parseInt(document.getElementById("age").value) || 0;
+        let gender = document.getElementById("gender").value;
+        let jobClass = parseInt(document.getElementById("job_class").value) || 1;
+        let saMain = getRaw("sa_main");
+        
+        let annualFeeMain = 0;
+        let feeCMR = 0, feeR13 = 0, feeR04 = 0, feeR07 = 0;
+        
+        let premiumError = document.getElementById("premium_error");
+        premiumError.style.display = "none";
+
+        if (product === "C24") {
+            let termVal = document.getElementById("terms").value; 
+            
+            let arrayTerm = termVal.split("_");
+            let protectTerm = arrayTerm.shift(); 
+            
+            let rate = getC24Rate(protectTerm, gender, age);
+            
+            if (rate === 0) {
+                premiumError.innerHTML = `⚠️ LỖI: Số tuổi ${age} vượt quá giới hạn quy định của Gói bảo vệ ${protectTerm} năm!`;
+                premiumError.style.display = "block";
+                annualFeeMain = 0;
+            } else {
+                annualFeeMain = (saMain / 1000) * rate; 
+            }
+        } else {
+            let limits = getMultiplierLimits(age);
+            let minPremium = Math.max(300000, saMain / limits.max);
+            let maxPremium = saMain / limits.min;
+            document.getElementById("premium_note").innerHTML = `(Tối thiểu: <span class="money">${formatNum(minPremium)}</span> - Tối đa: <span class="money">${formatNum(maxPremium)}</span>)`;
+            
+            let desiredRaw = getRaw("desired_premium");
+            
+            if (desiredRaw > 0 && (desiredRaw < minPremium || desiredRaw > maxPremium)) {
+                premiumError.innerHTML = "Lỗi: Phí đóng nằm ngoài giới hạn cho phép!";
+                premiumError.style.display = "block";
+                annualFeeMain = 0; 
+            } else {
+                annualFeeMain = desiredRaw;
+            }
+        }
+
+        let cmrIncreaseRate = 1;
+        let cmrIncreaseNote = "";
+
+        if (jobClass === 2) {
+            cmrIncreaseRate = 1.15;
+            cmrIncreaseNote = '<span class="tag-increase">+15% Nhóm nghề 2</span>';
+        } else if (jobClass >= 3) {
+            cmrIncreaseRate = 1.25;
+            cmrIncreaseNote = '<span class="tag-increase">+25% Nhóm nghề 3</span>';
+        }
+
+        if (document.getElementById("rider_cmr").checked) {
+            let cmrType = document.getElementById("cmr_type").value;
+            let plan = document.getElementById("cmr_plan").value;
+            
+            let baseNoiTru = getCMRBaseRate(age, plan, cmr_noitru);
+            let baseNgoaiTru = getCMRBaseRate(age, plan, cmr_ngoaitru);
+            let baseNhaKhoa = getCMRBaseRate(age, plan, cmr_nhakhoa);
+
+            if (cmrType === "R09") feeCMR = baseNoiTru * cmrIncreaseRate;
+            else if (cmrType === "R10") feeCMR = (baseNoiTru + baseNgoaiTru) * cmrIncreaseRate;
+            else if (cmrType === "R11") feeCMR = (baseNoiTru + baseNgoaiTru) * cmrIncreaseRate + baseNhaKhoa;
+        }
+
+        if (document.getElementById("rider_r13").checked) { 
+            let r13Rate = getR13Rate(age, gender);
+            feeR13 = (getRaw("r13_sa") / 1000) * r13Rate; 
+        }
+        
+        if (document.getElementById("rider_r04").checked) { 
+            let r04Rate = getR04Rate(age, gender);
+            feeR04 = (getRaw("r04_sa") / 100) * r04Rate; 
+        }
+        
+        if (document.getElementById("rider_r07").checked) {
+            let r07_rate = jobClass === 1 ? 225 : (jobClass === 2 ? 340 : 510);
+            if (jobClass === 4) r07_rate = 510;
+            feeR07 = (getRaw("r07_sa") / 100000) * r07_rate;
+        }
+
+        let totalFee = annualFeeMain + feeCMR + feeR13 + feeR04 + feeR07;
+
+        let breakdownHTML = `<div class="premium-row"><span>Phí sản phẩm chính (${product}):</span> <span><span class="money">${formatNum(annualFeeMain)}</span> VNĐ</span></div>`;
+        if(document.getElementById("rider_cmr").checked && feeCMR > 0) breakdownHTML += `<div class="premium-row"><span>Phí CMR - ${document.getElementById("cmr_type").value} (Gói ${document.getElementById("cmr_plan").value})${cmrIncreaseNote}:</span> <span><span class="money">${formatNum(feeCMR)}</span> VNĐ</span></div>`;
+        if(document.getElementById("rider_r13").checked && feeR13 > 0) breakdownHTML += `<div class="premium-row"><span>Phí R13 (Bệnh hiểm nghèo):</span> <span><span class="money">${formatNum(feeR13)}</span> VNĐ</span></div>`;
+        if(document.getElementById("rider_r04").checked && feeR04 > 0) breakdownHTML += `<div class="premium-row"><span>Phí R04 (Hỗ trợ viện phí):</span> <span><span class="money">${formatNum(feeR04)}</span> VNĐ</span></div>`;
+        if(document.getElementById("rider_r07").checked && feeR07 > 0) breakdownHTML += `<div class="premium-row"><span>Phí R07 (Tai nạn nâng cao - Nhóm ${jobClass}):</span> <span><span class="money">${formatNum(feeR07)}</span> VNĐ</span></div>`;
+        breakdownHTML += `<div class="premium-row premium-total"><span>TỔNG PHÍ ĐÓNG HÀNG NĂM:</span> <span><span style="color:#d32f2f">${formatNum(totalFee)} VNĐ</span></span></div>`;
+        document.getElementById("premium_breakdown").innerHTML = breakdownHTML;
+
+        let fHalf, fQuarter, fMonth;
+        let totalRiderFee = feeCMR + feeR13 + feeR04 + feeR07;
+
+        let riderHalf = totalRiderFee * 0.52;
+        let riderQuarter = totalRiderFee * 0.262;
+        let riderMonth = totalRiderFee * 0.088;
+
+        if (product === "I13" || product === "I14") {
+            let mainHalf = annualFeeMain / 2;
+            let mainQuarter = annualFeeMain / 4;
+            let mainMonth = annualFeeMain / 12;
+            fHalf = mainHalf + riderHalf;
+            fQuarter = mainQuarter + riderQuarter;
+            fMonth = mainMonth + riderMonth;
+        } else {
+            let mainHalf = annualFeeMain * 0.52;
+            let mainQuarter = annualFeeMain * 0.262;
+            let mainMonth = annualFeeMain * 0.088;
+            fHalf = mainHalf + riderHalf;
+            fQuarter = mainQuarter + riderQuarter;
+            fMonth = mainMonth + riderMonth;
+        }
+
+        document.getElementById("fee_year").innerText = formatNum(totalFee);
+        document.getElementById("fee_half").innerText = formatNum(fHalf);
+        document.getElementById("fee_quarter").innerText = formatNum(fQuarter);
+        document.getElementById("fee_month").innerText = formatNum(fMonth);
+
+        renderBenefitsTable(annualFeeMain);
+        renderFullRateTables();
+    }
+
+    function renderBenefitsTable(annualFeeMain) {
+        let product = document.getElementById("main_product").value;
+        let age = parseInt(document.getElementById("age").value) || 35;
+        let saMain = getRaw("sa_main");
+        
+        let html = "";
+        
+        let saMainStr = `<span class="money">${formatNum(saMain)} VNĐ</span>`;
+        
+        if (product === "C24") {
+            let termVal = document.getElementById("terms").value; 
+            let termArr = termVal.split("_");
+            let payTerm = parseInt(termArr.pop()) || 0; 
+            
+            let totalPremiumPaid = annualFeeMain * payTerm;
+            let maturityBenefit = totalPremiumPaid * 1.1; 
+            let deathBenefit = Math.max(saMain, maturityBenefit);
+            
+            let actualMaturityBenefit = Math.max(saMain, maturityBenefit);
+            
+            let earlyCIMax = Math.min(saMain * 0.15, 500000000); 
+
+            html += `<div class="benefit-row">
+                        <div class="b-name">Sản phẩm chính C24 <br>(Thịnh Vượng An Tâm Bảo Toàn)</div>
+                        <div class="b-desc">
+                            <ul>
+                                <li><b>Tử vong / TTTBVV:</b> Nhận giá trị lớn hơn giữa 100% STBH và 110% Tổng phí bảo hiểm định kỳ năm đã đóng. <br>→ Giá trị cao nhất nhận được: <span class="highlight money">${formatNum(deathBenefit)} VNĐ</span>.</li>
+                                <li><b>Tử vong do tai nạn:</b> Trả thêm 100% STBH <br>→ Nhận thêm: <span class="highlight money">${formatNum(saMain)} VNĐ</span>.</li>
+                                <li><b>Đáo hạn:</b> Nhận giá trị lớn hơn giữa 100% STBH hoặc 110% Tổng phí bảo hiểm định kỳ năm đã đóng. <br>→ Tổng nhận: <span class="highlight money">${formatNum(actualMaturityBenefit)} VNĐ</span> (Kết thúc hợp đồng).</li>
+                                <li><b>Bệnh hiểm nghèo (BHN) Giai đoạn sớm (Tích hợp):</b> 
+                                    <ul class="nested-list">
+                                        <li>Năm HĐ 1: Nhận 5% STBH (<span class="money">${formatNum(saMain * 0.05)} VNĐ</span>)</li>
+                                        <li>Năm HĐ 2: Nhận 10% STBH (<span class="money">${formatNum(saMain * 0.1)} VNĐ</span>)</li>
+                                        <li>Từ Năm HĐ 3 trở đi: Nhận 15% STBH (Tối đa 500 triệu) → <span class="highlight money">${formatNum(earlyCIMax)} VNĐ</span>.</li>
+                                    </ul>
+                                </li>
+                                <li><b>Bệnh hiểm nghèo (BHN) Giai đoạn sau (Tích hợp):</b>
+                                    <ul class="nested-list">
+                                        <li>Năm HĐ 1: Nhận 5% STBH (<span class="money">${formatNum(saMain * 0.05)} VNĐ</span>)</li>
+                                        <li>Năm HĐ 2: Nhận 10% STBH (<span class="money">${formatNum(saMain * 0.1)} VNĐ</span>)</li>
+                                        <li>Từ Năm HĐ 3 trở đi: Nhận 100% STBH → <span class="highlight money">${formatNum(saMain)} VNĐ</span> (Sẽ trừ đi quyền lợi GĐ sớm nếu đã nhận).</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                     </div>`;
+        } else {
+            let isI13 = product === "I13";
+            let deathBenefit = isI13 ? 
+                `Nhận <span class="highlight">số lớn hơn giữa Số tiền bảo hiểm (${saMainStr}) và Giá trị tài khoản (GTTK)</span>` : 
+                `Trước 70 tuổi: Nhận <span class="highlight">Số tiền bảo hiểm (${saMainStr}) + GTTK</span>. Từ 70 tuổi: Nhận số lớn hơn giữa STBH và GTTK`;
+
+            html += `<div class="benefit-row">
+                        <div class="b-name">Sản phẩm chính ${product} <br>(Thịnh An Khang)</div>
+                        <div class="b-desc">
+                            <ul>
+                                <li><b>Tử vong / TTTBVV:</b> ${deathBenefit}.</li>
+                                <li><b>Đáo hạn (Tuổi 99):</b> Nhận <span class="highlight">100% Giá trị tài khoản</span> hợp đồng.</li>
+                                <li><b>Thưởng duy trì HĐ:</b> Tự động cộng vào GTTK tỷ lệ từ <span class="sub-highlight">5% đến 30%</span> Phí BH cơ bản định kỳ (năm 4 đến năm 20).</li>
+                                <li><b>Thưởng đặc biệt:</b> Tự động cộng <span class="sub-highlight">0.25%</span> GTTK trung bình mỗi năm từ năm hợp đồng thứ 21.</li>
+                                <li><b>Quyền lợi Đầu tư:</b> Hưởng lãi suất từ Quỹ liên kết chung (Cam kết tối thiểu 3.5% năm đầu, giảm dần về 1%).</li>
+                            </ul>
+                        </div>
+                     </div>`;
+        }
+
+        if (document.getElementById("rider_cmr").checked) {
+            let cmrType = document.getElementById("cmr_type").value;
+            let plan = document.getElementById("cmr_plan").value;
+            let b = cmr_benefits_details[plan];
+
+            let cmrDetails = `
+                <li><span class="highlight">QUYỀN LỢI ĐIỀU TRỊ NỘI TRÚ:</span> Hạn mức tối đa <b>${b.noi_tru_max}/năm</b>
+                    <ul class="nested-list">
+                        <li><b>Nội trú có phẫu thuật:</b> Chi trả tối đa ${b.nt_phau_thuat} (Phòng: ${b.phong}).</li>
+                        <li><b>Nội trú không phẫu thuật:</b> Chi trả tối đa ${b.nt_khong_phau_thuat} (Phòng: ${b.phong}).</li>
+                        <li><b>Phẫu thuật nội soi ngoại trú:</b> Chi trả tối đa ${b.noi_soi}.</li>
+                        <li><b>Điều trị trước khi nhập viện:</b> Tối đa ${b.truoc_nhap_vien}.</li>
+                        <li><b>Điều trị sau khi xuất viện:</b> Tối đa ${b.sau_xuat_vien}.</li>
+                        <li><b>Điều dưỡng tại nhà:</b> ${b.dieu_duong}.</li>
+                        <li><b>Dịch vụ xe cấp cứu:</b> ${b.cap_cuu}.</li>
+                        <li><b>Điều trị ung thư:</b> ${b.ung_thu}.</li>
+                        <li><b>Ghép tạng:</b> Tối đa ${b.ghep_tang} cho mỗi tạng trong suốt hợp đồng.</li>
+                        <li><b>Cấp cứu ngoại trú do tai nạn (trong 24h):</b> ${b.cap_cuu_tai_nan}.</li>
+                        <li><b>Tổn thương răng do tai nạn:</b> ${b.rang_tai_nan}.</li>
+                        <li><b>Thai sản (Biến chứng/Sinh thường/Sinh mổ):</b> <span class="sub-highlight">${b.thai_san}</span>.</li>
+                    </ul>
+                </li>`;
+
+            if (cmrType === "R10" || cmrType === "R11") {
+                cmrDetails += `
+                <li><span class="highlight">QUYỀN LỢI ĐIỀU TRỊ NGOẠI TRÚ:</span> Hạn mức tối đa <b>${b.ngoai_tru_max}</b>
+                    <ul class="nested-list">
+                        <li><b>Chi trả mỗi lần thăm khám:</b> Tối đa <b>${b.ngoai_tru_lan}</b>.</li>
+                        <li><b>Mức đồng thanh toán:</b> 20:80 (Khách hàng tự chi trả 20% chi phí hợp lý).</li>
+                    </ul>
+                </li>`;
+            }
+
+            if (cmrType === "R11") {
+                cmrDetails += `
+                <li><span class="highlight">QUYỀN LỢI CHĂM SÓC NHA KHOA:</span> Hạn mức tối đa <b>${b.nha_khoa_max}</b>
+                    <ul class="nested-list">
+                        <li><b>Mức đồng thanh toán:</b> 20:80 (Khách hàng tự chi trả 20% chi phí hợp lý).</li>
+                    </ul>
+                </li>`;
+            }
+
+            html += `<div class="benefit-row">
+                        <div class="b-name">Thẻ sức khỏe CMR<br>(${cmrType} - Chương trình ${plan})</div>
+                        <div class="b-desc">
+                            <ul>
+                                <li><b>Phạm vi bảo vệ:</b> Chi trả chi phí y tế tại Việt Nam và toàn bộ Châu Á. Có hệ thống Bảo lãnh viện phí rộng khắp.</li>
+                                ${cmrDetails}
+                            </ul>
+                        </div>
+                     </div>`;
+        }
+
+        if (document.getElementById("rider_r13").checked) {
+            let r13_sa = getRaw("r13_sa");
+            let childCI = age < 18 ? `<li><b>BHN dành cho trẻ em (12 bệnh):</b> Nhận thêm <span class="highlight">25% STBH</span> (<span class="money">${formatNum(r13_sa * 0.25)} VNĐ</span>).</li>` : "";
+            html += `<div class="benefit-row">
+                        <div class="b-name">R13 - Sức khỏe Bệnh Hiểm Nghèo</div>
+                        <div class="b-desc">
+                            <ul>
+                                <li><b>BHN Giai đoạn sớm (35 bệnh):</b> Nhận <span class="highlight">50% STBH</span> (<span class="money">${formatNum(r13_sa * 0.5)} VNĐ</span>). Tối đa 500 triệu.</li>
+                                <li><b>BHN Giai đoạn sau (62 bệnh):</b> Nhận <span class="highlight">100% STBH</span> (<span class="money">${formatNum(r13_sa)} VNĐ</span>) trừ đi QL GĐ sớm / Y tế đặc biệt đã trả. HĐ R13 chấm dứt.</li>
+                                <li><b>Y tế đặc biệt (ICU/Phẫu thuật):</b> Nhận <span class="highlight">25% STBH</span> (<span class="money">${formatNum(r13_sa * 0.25)} VNĐ</span>).</li>
+                                <li><b>BHN Chi phí lớn (6 bệnh):</b> Nhận thêm <span class="highlight">25% STBH</span> (<span class="money">${formatNum(r13_sa * 0.25)} VNĐ</span>).</li>
+                                ${childCI}
+                                <li><b>Biến chứng tiểu đường (4 bệnh):</b> Nhận thêm <span class="highlight">25% STBH</span> (<span class="money">${formatNum(r13_sa * 0.25)} VNĐ</span>).</li>
+                            </ul>
+                        </div>
+                     </div>`;
+        }
+
+        if (document.getElementById("rider_r04").checked) {
+            let r04 = getRaw("r04_sa");
+            html += `<div class="benefit-row">
+                        <div class="b-name">R04 - Hỗ trợ viện phí cá nhân</div>
+                        <div class="b-desc">
+                            <ul>
+                                <li><b>Nằm viện thông thường:</b> <span class="money">${formatNum(r04)} VNĐ</span>/ngày.</li>
+                                <li><b>Phòng chăm sóc đặc biệt (ICU) / Bỏng:</b> Hỗ trợ thêm 100% STBH, tổng cộng nhận <span class="money">${formatNum(r04 * 2)} VNĐ</span>/ngày (Tối đa 30 ngày).</li>
+                                <li><b>Quyền lợi Phẫu thuật:</b> Trả 5 lần STBH = <span class="money">${formatNum(r04 * 5)} VNĐ</span>/lần phẫu thuật.</li>
+                                <li><b>Chăm sóc tại nhà:</b> Hỗ trợ <span class="money">${formatNum(r04 * 0.5)} VNĐ</span>/ngày (bằng 50% STBH) sau khi xuất viện.</li>
+                            </ul>
+                        </div>
+                     </div>`;
+        }
+
+        if (document.getElementById("rider_r07").checked) {
+            let r07 = getRaw("r07_sa");
+            html += `<div class="benefit-row">
+                        <div class="b-name">R07 - Tai nạn cá nhân nâng cao</div>
+                        <div class="b-desc">
+                            <ul>
+                                <li><b>Tử vong / TTTBVV do tai nạn thông thường:</b> Nhận <span class="highlight">100% STBH</span> (<span class="money">${formatNum(r07)} VNĐ</span>).</li>
+                                <li><b>Tử vong / TTTBVV do tai nạn đặc biệt (Hàng không):</b> Nhận <span class="highlight">400% STBH</span> (<span class="money">${formatNum(r07 * 4)} VNĐ</span>).</li>
+                                <li><b>Tử vong / TTTBVV do tai nạn công cộng (Đường bộ/thủy, Thang máy, Hỏa hoạn tại VN):</b> Nhận <span class="highlight">200% STBH</span> (<span class="money">${formatNum(r07 * 2)} VNĐ</span>).</li>
+                                <li><b>Thương tật do tai nạn:</b> Chi trả theo % tỷ lệ thương tật trên STBH.</li>
+                                <li><b>Bỏng độ 3 (Trên 20% cơ thể):</b> Nhận <span class="highlight">100% STBH</span> (<span class="money">${formatNum(r07)} VNĐ</span>).</li>
+                            </ul>
+                        </div>
+                     </div>`;
+        }
+
+        document.getElementById("benefits_content").innerHTML = html;
+    }
+
+    function renderFullRateTables() {
+        let html = "";
+        let jobClass = parseInt(document.getElementById("job_class").value) || 1;
+        let product = document.getElementById("main_product").value;
+        let saMain = getRaw("sa_main");
+        
+        let cmrIncreaseRate = 1;
+        if (jobClass === 2) cmrIncreaseRate = 1.15;
+        else if (jobClass >= 3) cmrIncreaseRate = 1.25;
+
+        if (product !== "C24" && 
+            !document.getElementById("rider_cmr").checked && 
+            !document.getElementById("rider_r13").checked && 
+            !document.getElementById("rider_r04").checked && 
+            !document.getElementById("rider_r07").checked) {
+            document.getElementById("full_rate_tables").innerHTML = "<p style='text-align:center; padding: 20px; color:#004d40; font-style:italic;'>Vui lòng chọn Sản phẩm chính C24 hoặc các Sản phẩm bổ trợ ở Mục 2 để xem Bảng biểu phí chi tiết.</p>";
+            return;
+        }
+
+        let tableCounter = 1;
+
+        // BẢNG C24
+        if (product === "C24") {
+            let multMain = saMain / 1000;
+            html += `<div class="full-rate-section">
+                        <div class="full-rate-title">${tableCounter++}. Biểu phí thực tế Sản phẩm chính C24 - Thịnh Vượng An Tâm Bảo Toàn <span>(Tính theo STBH: ${formatNum(saMain)} VNĐ)</span></div>
+                        <div class="full-rate-table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th rowspan="2" style="vertical-align: middle; top: 0;">Tuổi</th>
+                                        <th colspan="2" style="height: 65px; top: 0;">Đóng phí 10 năm<br><span style="font-size:11px; font-weight:normal">(Bảo vệ 20 năm)</span></th>
+                                        <th colspan="2" style="height: 65px; top: 0;">Đóng phí 15 năm<br><span style="font-size:11px; font-weight:normal">(Bảo vệ 30 năm)</span></th>
+                                        <th colspan="2" style="height: 65px; top: 0;">Đóng phí 20 năm<br><span style="font-size:11px; font-weight:normal">(Bảo vệ 40 năm)</span></th>
+                                    </tr>
+                                    <tr>
+                                        <th style="top: 65px;">Nam (VNĐ)</th><th style="top: 65px;">Nữ (VNĐ)</th>
+                                        <th style="top: 65px;">Nam (VNĐ)</th><th style="top: 65px;">Nữ (VNĐ)</th>
+                                        <th style="top: 65px;">Nam (VNĐ)</th><th style="top: 65px;">Nữ (VNĐ)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>`;
+            
+            // Lặp từ tuổi 0 đến tuổi 60
+            let availableAges = Array.from({length: 61}, (_, i) => i);
+            
+            availableAges.forEach(a => {
+                let m20 = (c24_rates["20"]["M"] && c24_rates["20"]["M"][a] !== undefined) ? formatNum(c24_rates["20"]["M"][a] * multMain) : "-";
+                let f20 = (c24_rates["20"]["F"] && c24_rates["20"]["F"][a] !== undefined) ? formatNum(c24_rates["20"]["F"][a] * multMain) : "-";
+                let m30 = (c24_rates["30"]["M"] && c24_rates["30"]["M"][a] !== undefined) ? formatNum(c24_rates["30"]["M"][a] * multMain) : "-";
+                let f30 = (c24_rates["30"]["F"] && c24_rates["30"]["F"][a] !== undefined) ? formatNum(c24_rates["30"]["F"][a] * multMain) : "-";
+                let m40 = (c24_rates["40"]["M"] && c24_rates["40"]["M"][a] !== undefined) ? formatNum(c24_rates["40"]["M"][a] * multMain) : "-";
+                let f40 = (c24_rates["40"]["F"] && c24_rates["40"]["F"][a] !== undefined) ? formatNum(c24_rates["40"]["F"][a] * multMain) : "-";
+                
+                html += `<tr>
+                    <td>${a}</td>
+                    <td><span class="money">${m20}</span></td><td><span class="money">${f20}</span></td>
+                    <td><span class="money">${m30}</span></td><td><span class="money">${f30}</span></td>
+                    <td><span class="money">${m40}</span></td><td><span class="money">${f40}</span></td>
+                </tr>`;
+            });
+            html += `</tbody></table>
+            <p style="text-align:center; font-size:12px; font-style:italic; padding: 10px; color:#555; margin:0;">(Lưu ý: Bảng hiển thị các độ tuổi từ 0 đến 60. Các ô chứa dấu "-" nghĩa là hệ thống chưa ghi nhận dữ liệu hoặc không được phép tham gia tại độ tuổi và thời hạn tương ứng. Khi khách hàng nhập số tuổi này hệ thống sẽ báo lỗi và từ chối tính phí.)</p>
+            </div></div>`;
+        }
+
+        // BẢNG CMR
+        if (document.getElementById("rider_cmr").checked) {
+            let titleNote = cmrIncreaseRate > 1 ? `<span>(Đã nhân hệ số nghề x${cmrIncreaseRate})</span>` : "";
+            html += `<div class="full-rate-section">
+                        <div class="full-rate-title">${tableCounter++}. Biểu phí thực tế CMR - Nội trú (VNĐ)${titleNote}</div>
+                        <div class="full-rate-table-wrapper">
+                            <table><thead><tr><th>Tuổi</th><th>Bạc</th><th>Vàng</th><th>Bạch Kim</th><th>Kim Cương</th></tr></thead><tbody>`;
+            cmr_noitru.forEach(r => {
+                html += `<tr><td>${r.label}</td><td><span class="money">${formatNum(r.bac * cmrIncreaseRate)}</span></td><td><span class="money">${formatNum(r.vang * cmrIncreaseRate)}</span></td><td><span class="money">${formatNum(r.bk * cmrIncreaseRate)}</span></td><td><span class="money">${formatNum(r.kc * cmrIncreaseRate)}</span></td></tr>`;
+            });
+            html += `</tbody></table></div></div>`;
+
+            let cmrType = document.getElementById("cmr_type").value;
+            if (cmrType === "R10" || cmrType === "R11") {
+                html += `<div class="full-rate-section">
+                            <div class="full-rate-title">${tableCounter++}. Biểu phí thực tế CMR - Ngoại trú (VNĐ)${titleNote}</div>
+                            <div class="full-rate-table-wrapper">
+                                <table><thead><tr><th>Tuổi</th><th>Bạc</th><th>Vàng</th><th>Bạch Kim</th><th>Kim Cương</th></tr></thead><tbody>`;
+                cmr_ngoaitru.forEach(r => {
+                    html += `<tr><td>${r.label}</td><td><span class="money">${formatNum(r.bac * cmrIncreaseRate)}</span></td><td><span class="money">${formatNum(r.vang * cmrIncreaseRate)}</span></td><td><span class="money">${formatNum(r.bk * cmrIncreaseRate)}</span></td><td><span class="money">${formatNum(r.kc * cmrIncreaseRate)}</span></td></tr>`;
+                });
+                html += `</tbody></table></div></div>`;
+            }
+
+            if (cmrType === "R11") {
+                html += `<div class="full-rate-section">
+                            <div class="full-rate-title">${tableCounter++}. Biểu phí thực tế CMR - Nha khoa (VNĐ) <span style="background: #ffffff; color:#004d40">(Không áp dụng hệ số nghề)</span></div>
+                            <div class="full-rate-table-wrapper">
+                                <table><thead><tr><th>Tuổi</th><th>Bạc</th><th>Vàng</th><th>Bạch Kim</th><th>Kim Cương</th></tr></thead><tbody>`;
+                cmr_nhakhoa.forEach(r => {
+                    html += `<tr><td>${r.label}</td><td>Không áp dụng</td><td><span class="money">${formatNum(r.vang)}</span></td><td><span class="money">${formatNum(r.bk)}</span></td><td><span class="money">${formatNum(r.kc)}</span></td></tr>`;
+                });
+                html += `</tbody></table></div></div>`;
+            }
+        }
+
+        // BẢNG R13
+        if (document.getElementById("rider_r13").checked) {
+            let r13_sa = getRaw("r13_sa");
+            let mult = r13_sa / 1000;
+            html += `<div class="full-rate-section">
+                        <div class="full-rate-title">${tableCounter++}. Biểu phí thực tế R13 - Bệnh hiểm nghèo <span>(Tính theo STBH ${formatNum(r13_sa)} VNĐ)</span></div>
+                        <div class="full-rate-table-wrapper">
+                        <div style="display:flex; gap: 20px; flex-wrap: wrap;">
+                            <table style="flex:1; min-width: 250px;"><thead><tr><th>Tuổi</th><th>Nam (VNĐ)</th><th>Nữ (VNĐ)</th></tr></thead><tbody>`;
+            for(let i=0; i<=37; i++){
+                html += `<tr><td>${i}</td><td><span class="money">${formatNum((r13_m[i] || 0) * mult)}</span></td><td><span class="money">${formatNum((r13_f[i] || 0) * mult)}</span></td></tr>`;
+            }
+            html += `</tbody></table><table style="flex:1; min-width: 250px;"><thead><tr><th>Tuổi</th><th>Nam (VNĐ)</th><th>Nữ (VNĐ)</th></tr></thead><tbody>`;
+            for(let i=38; i<=74; i++){
+                html += `<tr><td>${i}</td><td><span class="money">${formatNum((r13_m[i] || 0) * mult)}</span></td><td><span class="money">${formatNum((r13_f[i] || 0) * mult)}</span></td></tr>`;
+            }
+            html += `</tbody></table></div></div></div>`;
+        }
+
+        // BẢNG R04
+        if (document.getElementById("rider_r04").checked) {
+            let r04_sa = getRaw("r04_sa");
+            let mult = r04_sa / 100;
+            html += `<div class="full-rate-section">
+                        <div class="full-rate-title">${tableCounter++}. Biểu phí thực tế R04 - Hỗ trợ viện phí <span>(Tính theo ${formatNum(r04_sa)} VNĐ/ngày)</span></div>
+                        <div class="full-rate-table-wrapper">
+                            <table><thead><tr><th>Tuổi</th><th>Nam (VNĐ)</th><th>Nữ (VNĐ)</th></tr></thead><tbody>`;
+            r04_rates.forEach(r => {
+                html += `<tr><td>${r.label}</td><td><span class="money">${formatNum(r.m * mult)}</span></td><td><span class="money">${formatNum(r.f * mult)}</span></td></tr>`;
+            });
+            html += `</tbody></table></div></div>`;
+        }
+
+        // BẢNG R07
+        if (document.getElementById("rider_r07").checked) {
+            let r07_sa = getRaw("r07_sa");
+            let mult = r07_sa / 100000;
+            html += `<div class="full-rate-section">
+                        <div class="full-rate-title">${tableCounter++}. Biểu phí thực tế R07 - Tai nạn nâng cao <span>(Tính theo STBH ${formatNum(r07_sa)} VNĐ)</span></div>
+                        <div class="full-rate-table-wrapper">
+                            <table><thead><tr><th>Nhóm nghề nghiệp</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody>
+                            <tr><td>Phí bảo hiểm đóng (VNĐ)</td><td><span class="money">${formatNum(225 * mult)}</span></td><td><span class="money">${formatNum(340 * mult)}</span></td><td><span class="money">${formatNum(510 * mult)}</span></td></tr>
+                            </tbody></table></div></div>`;
+        }
+
+        document.getElementById("full_rate_tables").innerHTML = html;
+    }
+
+    window.onload = function() {
+        handleCMRTypeChange(); 
+        switchProduct();
+    };
+</script>
+
+</body>
+</html>
